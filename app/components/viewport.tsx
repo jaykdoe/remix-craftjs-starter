@@ -1,3 +1,5 @@
+"use client";
+
 import { Drawer, DrawerContent, DrawerTrigger } from "~/components/ui/drawer";
 import { Button } from "./ui/button";
 import { CodeView } from "./code-view";
@@ -7,8 +9,8 @@ import { getOutputCode } from "~/lib/code-gen";
 
 export const Viewport = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="viewport w-full overflow-y-auto overflow-x-hidden">
-      <div className={"craftjs-renderer flex-1 h-full w-full"}>{children}</div>
+    <div className="viewport flex-1 overflow-y-auto overflow-x-hidden">
+      <div className={"craftjs-renderer w-full h-full"}>{children}</div>
     </div>
   );
 };

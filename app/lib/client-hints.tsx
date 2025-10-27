@@ -5,9 +5,9 @@ import {
 } from "@epic-web/client-hints/color-scheme";
 import { useRevalidator, useRouteLoaderData } from "@remix-run/react";
 import * as React from "react";
-import type { loader as rootLoader } from "~/root";
+// import type { loader as rootLoader } from "../root";
 import type { SerializeFrom } from "@remix-run/node";
-import { useOptimisticTheme } from "~/routes/resources.theme-toggle";
+import { useOptimisticTheme } from "../routes/theme-toggle";
 
 const hintsUtils = getHintUtils({
   theme: colorSchemeHint,
@@ -17,13 +17,13 @@ export const { getHints } = hintsUtils;
 
 // Remix theme utils below
 export function useRequestInfo() {
-  const data = useRouteLoaderData("root") as SerializeFrom<typeof rootLoader>;
-  return data.requestInfo;
+  const data = useRouteLoaderData("root");
+  return data?.requestInfo;
 }
 
 export function useHints() {
   const requestInfo = useRequestInfo();
-  return requestInfo.hints;
+  return requestInfo?.hints;
 }
 
 export function ClientHintCheck({ nonce }: { nonce: string }) {

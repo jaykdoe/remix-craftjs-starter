@@ -1,16 +1,16 @@
 import { Moon, Sun } from "lucide-react";
 
-import { Button } from "~/components/ui/button";
+import { Button } from "../components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "~/components/ui/dropdown-menu";
-import { useFetcher, useFetchers } from "@remix-run/react";
-import type { ActionFunction } from "@remix-run/node";
-import { json } from "@remix-run/node";
-import { setTheme } from "~/lib/theme.server";
+} from "../components/ui/dropdown-menu";
+// import { useFetcher, useFetchers } from "@remix-run/react";
+// import type { ActionFunction } from "@remix-run/node";
+// import { json } from "@remix-run/node";
+import { setTheme } from "../lib/theme.server";
 
 enum Theme {
   DARK = "dark",
@@ -24,19 +24,19 @@ function isTheme(value: unknown): value is Theme {
   return typeof value === "string" && themes.includes(value as Theme);
 }
 
-export const action: ActionFunction = async ({ request }) => {
+export const action = async () => {
   const requestText = await request.text();
   const form = new URLSearchParams(requestText);
   const theme = form.get("theme");
 
   if (!isTheme(theme)) {
-    return json({
+    return ({
       success: false,
       message: `theme value of ${theme} is not a valid theme`,
     });
   }
 
-  return json(
+  return (
     { success: true },
     {
       headers: {

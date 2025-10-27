@@ -1,7 +1,9 @@
+"use client";
+
 import { useEditor, useNode } from '@craftjs/core';
 import { MonitorPlay, Smartphone, Code, Redo, Undo } from 'lucide-react';
 import React, { useState } from 'react';
-import { getOutputCode, getOutputHTMLFromId } from '~/lib/code-gen';
+import { getOutputCode, getOutputHTMLFromId } from '../lib/code-gen';
 import { CodeView } from './code-view';
 import { DrawerTrigger, DrawerContent, Drawer } from './ui/drawer';
 

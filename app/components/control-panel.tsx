@@ -13,8 +13,8 @@ export const ControlPanel = () => {
   });
 
   return (
-    <div className="w-80 border-l h-auto">
-      <h3 className="py-2 px-4 border-b text-md font-semibold text-left">
+    <div className="w-full bg-background border-l border-border h-full overflow-y-auto">
+      <h3 className="py-3 px-4 border-b border-border text-md font-semibold text-foreground bg-muted">
         Control Panel
       </h3>
       {active && related.toolbar && React.createElement(related.toolbar)}

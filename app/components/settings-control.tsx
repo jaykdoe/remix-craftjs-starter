@@ -1,3 +1,5 @@
+'use client';
+
 import { useEditor, useNode } from '@craftjs/core';
 import { Component, ReactNode, useEffect, useState } from 'react';
 import Select, { MultiValue, components, createFilter } from 'react-select';

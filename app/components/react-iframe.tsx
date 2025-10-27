@@ -1,3 +1,5 @@
+"use client";
+
 import type { ReactNode, IframeHTMLAttributes } from 'react';
 import { useState, useCallback, useLayoutEffect } from 'react';
 import { createPortal } from 'react-dom';

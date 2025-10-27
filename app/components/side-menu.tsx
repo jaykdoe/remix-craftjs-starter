@@ -23,16 +23,16 @@ export const SideMenu = ({ componentsMap }: SideMenuProps) => {
   return (
     <NavigationMenu
       orientation="vertical"
-      className="justify-start items-start border-r"
+      className="w-full"
     >
-      <NavigationMenuList className="flex-col w-36">
+      <NavigationMenuList className="flex-col w-full p-4 space-y-2">
         {componentsMap.map((menuItem, index) => (
-          <NavigationMenuItem key={index} className="p-2">
-            <NavigationMenuTrigger className="flex justify-between w-full">
+          <NavigationMenuItem key={index} className="w-full">
+            <NavigationMenuTrigger className="w-full justify-between">
               {menuItem.name}
             </NavigationMenuTrigger>
             <NavigationMenuContent className="w-full">
-              <ul className="w-full">
+              <ul className="w-full p-2">
                 {menuItem.items.map((component, index) => (
                   <ListItem
                     key={index}
@@ -50,7 +50,6 @@ export const SideMenu = ({ componentsMap }: SideMenuProps) => {
           </NavigationMenuItem>
         ))}
       </NavigationMenuList>
-      <NavigationMenuViewport className="w-48 left-1 border-r shadow-none" />
     </NavigationMenu>
   );
 };
@@ -65,7 +64,7 @@ const ListItem = React.forwardRef<
         <a
           ref={ref}
           className={cn(
-            'block w-full select-none space-y-1 rounded-md p-2 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
+            'block w-full select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground cursor-pointer',
             className
           )}
           {...props}

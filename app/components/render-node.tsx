@@ -1,3 +1,5 @@
+"use client";
+
 import { useNode, useEditor } from '@craftjs/core';
 import React, { useEffect, useRef, useCallback } from 'react';
 import ReactDOM from 'react-dom';
